@@ -1,0 +1,40 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+backend/.venv/
+venv/
+
+# Runtime/output artifacts
+.run/
+backend/cache.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment files (keep template)
+.env
+.env.*
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Build/test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Generated reports/packages (optional runtime outputs)
+docs/test_report_*.txt
+docs/ci-probe-report-latest.md
+docs/ci-probe-packages/
+docs/ci-probe-reports/ci-probe-report-*.md
+
+# IDE/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

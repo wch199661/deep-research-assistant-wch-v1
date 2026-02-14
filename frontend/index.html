@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>深度学术搜索助手</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <div>
+          <h1>深度学术搜索助手</h1>
+          <p class="subtitle">雷达 / 通信 / 卫星导航 / 芯片设计 · 低成本优先</p>
+        </div>
+        <button id="themeToggle" class="ghost-btn" title="切换主题">🌗 主题</button>
+      </header>
+
+      <section class="domain-bar" id="domainBar">
+        <button class="domain-btn active" data-domain="">通用</button>
+        <button class="domain-btn" data-domain="radar">雷达搜索</button>
+        <button class="domain-btn" data-domain="communication">通信搜索</button>
+        <button class="domain-btn" data-domain="navigation">卫星导航</button>
+        <button class="domain-btn" data-domain="chip">芯片设计</button>
+      </section>
+
+      <section class="search-panel">
+        <label for="queryInput" class="label">研究问题</label>
+        <textarea
+          id="queryInput"
+          rows="4"
+          placeholder="例如：查找2020-2024年间关于相控阵雷达波束形成算法的学术论文"
+        ></textarea>
+        <div id="suggestionBox" class="suggestions hidden"></div>
+
+        <div class="actions-row">
+          <button id="uploadBtn" class="secondary-btn">上传文件</button>
+          <input id="fileInput" type="file" class="hidden" />
+          <button id="voiceBtn" class="ghost-btn" title="占位功能">语音输入</button>
+          <button id="searchBtn" class="primary-btn">深度搜索</button>
+        </div>
+
+        <div class="filters">
+          <div class="filter-group">
+            <span class="label">搜索模式：</span>
+            <label><input type="radio" name="mode" value="fast" /> 极速</label>
+            <label><input type="radio" name="mode" value="deep" /> 深入</label>
+            <label><input type="radio" name="mode" value="full" checked /> 全面</label>
+          </div>
+          <div class="filter-group">
+            <label for="timeRange" class="label">时间范围：</label>
+            <select id="timeRange">
+              <option value="all">全部时间</option>
+              <option value="5y">近5年</option>
+              <option value="3y">近3年</option>
+              <option value="1y">近1年</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section id="statusBar" class="status">等待查询。快捷键：Ctrl+K 聚焦，Ctrl+Enter 搜索。</section>
+
+      <section class="results-panel">
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-tab="outline">大纲视图</button>
+          <button class="tab" data-tab="mindmap">思维导图</button>
+          <button class="tab" data-tab="detail">详细内容</button>
+          <button class="tab" data-tab="sources">来源列表</button>
+          <button class="tab" data-tab="file">文件分析</button>
+        </div>
+
+        <article id="tab-outline" class="tab-content"></article>
+        <article id="tab-mindmap" class="tab-content hidden"></article>
+        <article id="tab-detail" class="tab-content hidden"></article>
+        <article id="tab-sources" class="tab-content hidden"></article>
+        <article id="tab-file" class="tab-content hidden"></article>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
